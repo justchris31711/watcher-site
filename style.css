@@ -1,0 +1,87 @@
+body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+#robot-face {
+    position: relative;
+    width: 200px;
+    height: 100px;
+}
+
+.eye {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.left { left: 30px; }
+.right { right: 30px; }
+
+#status-text {
+    margin-top: 20px;
+    font-size: 1.2em;
+}
+
+/* Working State */
+.working .eye {
+    width: 60px;
+    height: 8px;
+    background-color: black;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.4); }
+    50% { box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.8); }
+}
+
+/* Sleeping State */
+.sleeping .eye {
+    height: 4px;
+    width: 50px;
+    top: calc(50% + 15px);
+}
+
+#sleep-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.zzz {
+    position: absolute;
+    font-size: 2em;
+    opacity: 0;
+    animation: float-up 5s linear infinite;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) translateX(var(--x-start));
+        opacity: 0;
+    }
+    10%, 90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(var(--x-end));
+        opacity: 0;
+    }
+}
